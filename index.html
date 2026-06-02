@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIPC — Mobile Footer Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---- Light-theme tokens lifted from home/index.html (body.theme-light) ---- */
+  :root{
+    --surface-base:#f3f0ed;
+    --surface-elevated:#e9e6e2;
+    --text-primary:#282424;
+    --text-secondary:#786d6d;
+    --text-accent:#dc2828;
+    --border-subtle:#d1ccc7;
+    --hair: rgba(40,36,36,0.20);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"DM Mono",monospace;
+    background:#bdb7b0;
+    color:#282424;
+    padding:32px 20px 80px;
+  }
+  .page-head{max-width:1280px;margin:0 auto 28px;}
+  .page-head h1{font-size:18px;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px;}
+  .page-head p{font-size:12px;line-height:1.5;color:#3a3636;max-width:760px;margin:4px 0;}
+  .legend{font-size:11px;color:#4a4444;margin-top:10px;}
+
+  /* ---- responsive board of phone frames ---- */
+  .board{
+    max-width:1320px;margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+    gap:34px 28px;
+    align-items:start;
+  }
+  .col{display:flex;flex-direction:column;gap:12px;}
+  .col-title{font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+  .col-title b{color:#111;}
+  .col-note{font-size:11px;line-height:1.5;color:#4a4444;min-height:46px;}
+  .badge{
+    display:inline-block;font-size:11px;letter-spacing:.5px;
+    background:#282424;color:#f3f0ed;padding:3px 8px;border-radius:3px;align-self:flex-start;
+  }
+  .badge.ref{background:#786d6d;}
+
+  /* ---- phone frame ---- */
+  .phone{
+    width:360px;max-width:100%;
+    border:10px solid #1c1919;border-radius:30px;overflow:hidden;
+    background:var(--surface-base);
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .phone .above{
+    /* a sliver of page content sitting above the footer for context */
+    height:46px;background:var(--surface-base);
+    border-bottom:1px solid var(--border-subtle);
+    display:flex;align-items:center;padding:0 14px;
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-secondary);
+  }
+
+  /* ============================================================
+     FOOTER BASE — mirrors the live tokens/typography
+     ============================================================ */
+  .ft{background:var(--surface-base);color:var(--text-primary);}
+  .ft .label{
+    color:var(--text-secondary);font-size:10px;line-height:15px;
+    letter-spacing:1px;text-transform:uppercase;margin:0;
+  }
+  .ft .value{
+    color:var(--text-primary);font-size:10px;line-height:15px;
+    letter-spacing:1px;text-transform:uppercase;margin:0;
+  }
+  .ft .heading{
+    color:var(--text-secondary);font-size:11px;line-height:16px;
+    letter-spacing:.55px;text-transform:uppercase;margin:0;
+  }
+  .ft .desc{
+    color:var(--text-secondary);font-size:10px;line-height:16.25px;
+    letter-spacing:1px;text-transform:uppercase;margin:0;
+  }
+  .ft a{color:inherit;text-decoration:none;}
+  .ft .bar{border-top:1px solid var(--border-subtle);}
+  .ft .legalrow{
+    display:flex;justify-content:space-between;gap:14px;
+    padding:14px;flex-wrap:wrap;
+  }
+  .ft .legal{
+    color:var(--text-secondary);font-size:10px;line-height:15px;
+    letter-spacing:1px;text-transform:uppercase;margin:0;
+  }
+
+  /* newsletter (shared) */
+  .nl-label{color:var(--text-secondary);font-size:10px;letter-spacing:1px;text-transform:uppercase;line-height:15px;margin-bottom:8px;}
+  .nl-form{display:flex;border:1px solid var(--hair);width:100%;max-width:300px;}
+  .nl-input{
+    flex:1 1 auto;min-width:0;border:0;background:transparent;padding:8px 10px;
+    font:400 11px/1.4 "DM Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:inherit;outline:none;
+  }
+  .nl-input::placeholder{color:var(--text-secondary);}
+  .nl-submit{
+    flex:0 0 auto;border:0;border-left:1px solid var(--hair);background:transparent;
+    padding:8px 14px;font:400 13px/1 "DM Mono",monospace;color:inherit;cursor:pointer;
+  }
+
+  /* key:value inline row (used by several options) */
+  .kv{display:flex;justify-content:space-between;align-items:baseline;gap:14px;}
+  .kv .value{text-align:right;width:auto;}
+  .inline-sep{color:var(--text-secondary);}
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>NIPC — Mobile Footer · 5 single-column options</h1>
+  <p>All five collapse the current 2-column mobile footer into <b>one column</b> while trimming height.
+  The leftmost frame is the <b>current</b> layout for reference. Each option keeps the live type scale,
+  colors and DM Mono face. The black pill shows the measured rendered height at 360&nbsp;px wide.</p>
+  <p class="legend">Order goes roughly most-faithful → most-aggressive trim, left to right.</p>
+</div>
+
+<div class="board">
+
+  <!-- ============ REFERENCE: CURRENT ============ -->
+  <div class="col">
+    <div class="col-title"><b>Current</b> · 2-column (reference)</div>
+    <div class="col-note">Today's mobile footer. Address|Social and Mail|Newsletter sit side-by-side.</div>
+    <span class="badge ref" data-badge>—</span>
+    <div class="phone">
+      <div class="above">↑ page content</div>
+      <div class="ft" data-ft style="padding-top:24px">
+        <div style="padding:0 14px 20px;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'desc desc' 'addr soc' 'mail nl';row-gap:22px;column-gap:0;">
+          <div style="grid-area:desc;display:flex;flex-direction:column;gap:12px;">
+            <div class="heading">NIPC</div>
+            <div class="desc">NEW INTERNATIONAL PICTURE COMPANY IS A FULL SERVICE POST-PRODUCTION STUDIO SPECIALIZING IN EDITORIAL, MOTION GRAPHICS, AND COLOR GRADING FOR BRANDS, AGENCIES, AND ENTERTAINMENT STUDIOS. SOUND MIX, COLOR &amp; VFX UPON REQUEST.</div>
+          </div>
+          <div style="grid-area:addr;display:flex;flex-direction:column;gap:7px;">
+            <div class="label">[A] ADDRESS</div>
+            <div class="value">39 GREAT JONES STREET #1<br>NEW YORK, NY 10012<br><br>UK AND LA COMING SOON</div>
+          </div>
+          <div style="grid-area:soc;display:flex;gap:21px;">
+            <a class="value" href="#">INSTAGRAM</a><a class="value" href="#">LINKEDIN</a>
+          </div>
+          <div style="grid-area:mail;display:flex;flex-direction:column;gap:7px;">
+            <div class="label">[M] MAIL</div>
+            <div class="value">HI@NIPC.TV</div>
+          </div>
+          <div style="grid-area:nl;">
+            <div class="nl-label">[N] NEWSLETTER</div>
+            <div class="nl-form"><input class="nl-input" placeholder="EMAIL"><button class="nl-submit">→</button></div>
+          </div>
+        </div>
+        <div class="bar legalrow">
+          <div class="legal">© 2026 NEW INTERNATIONAL PICTURE COMPANY. ALL RIGHTS RESERVED.</div>
+          <div class="legal">VER.VON: 2.0.307 — LAST UPDATE: 06.02.2026 — STATUS: OPERATIONAL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 1 — FAITHFUL STACK ============ -->
+  <div class="col">
+    <div class="col-title"><b>Option 1</b> · Faithful stack</div>
+    <div class="col-note">Same content & order, simply stacked in one column with tighter gaps. Socials become one inline row. Nothing removed — safest.</div>
+    <span class="badge" data-badge>—</span>
+    <div class="phone">
+      <div class="above">↑ page content</div>
+      <div class="ft" data-ft>
+        <div style="padding:20px 14px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="heading">NIPC</div>
+            <div class="desc">NEW INTERNATIONAL PICTURE COMPANY IS A FULL SERVICE POST-PRODUCTION STUDIO SPECIALIZING IN EDITORIAL, MOTION GRAPHICS, AND COLOR GRADING FOR BRANDS, AGENCIES, AND ENTERTAINMENT STUDIOS. SOUND MIX, COLOR &amp; VFX UPON REQUEST.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="label">[A] ADDRESS</div>
+            <div class="value">39 GREAT JONES STREET #1, NEW YORK, NY 10012 · UK &amp; LA COMING SOON</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="label">[M] MAIL</div>
+            <div class="value">HI@NIPC.TV</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="label">[F] FOLLOW</div>
+            <div style="display:flex;gap:21px;"><a class="value" href="#">INSTAGRAM</a><a class="value" href="#">LINKEDIN</a></div>
+          </div>
+          <div>
+            <div class="nl-label">[N] NEWSLETTER</div>
+            <div class="nl-form"><input class="nl-input" placeholder="EMAIL"><button class="nl-submit">→</button></div>
+          </div>
+        </div>
+        <div class="bar legalrow">
+          <div class="legal">© 2026 NIPC. ALL RIGHTS RESERVED.</div>
+          <div class="legal">VER.VON: 2.0.307 — STATUS: OPERATIONAL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 2 — LABEL : VALUE ROWS ============ -->
+  <div class="col">
+    <div class="col-title"><b>Option 2</b> · Label → value rows</div>
+    <div class="col-note">Each contact block collapses to a single line — label on the left, value flush right. Three 2-line blocks become three 1-line rows.</div>
+    <span class="badge" data-badge>—</span>
+    <div class="phone">
+      <div class="above">↑ page content</div>
+      <div class="ft" data-ft>
+        <div style="padding:20px 14px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="heading">NIPC</div>
+            <div class="desc">NEW INTERNATIONAL PICTURE COMPANY IS A FULL SERVICE POST-PRODUCTION STUDIO SPECIALIZING IN EDITORIAL, MOTION GRAPHICS, AND COLOR GRADING FOR BRANDS, AGENCIES, AND ENTERTAINMENT STUDIOS.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="kv"><span class="label">[A] ADDRESS</span><span class="value">39 GREAT JONES ST #1, NY 10012</span></div>
+            <div class="kv"><span class="label">[M] MAIL</span><span class="value">HI@NIPC.TV</span></div>
+            <div class="kv"><span class="label">[F] SOCIAL</span><span class="value"><a href="#">INSTAGRAM</a> / <a href="#">LINKEDIN</a></span></div>
+          </div>
+          <div>
+            <div class="nl-label">[N] NEWSLETTER</div>
+            <div class="nl-form"><input class="nl-input" placeholder="EMAIL"><button class="nl-submit">→</button></div>
+          </div>
+        </div>
+        <div class="bar legalrow">
+          <div class="legal">© 2026 NIPC. ALL RIGHTS RESERVED.</div>
+          <div class="legal">STATUS: OPERATIONAL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 3 — CONDENSED COPY ============ -->
+  <div class="col">
+    <div class="col-title"><b>Option 3</b> · Condensed copy</div>
+    <div class="col-note">Description shortened to a tagline; mail + socials merged into one CONTACT line. Fewer words, fewer rows.</div>
+    <span class="badge" data-badge>—</span>
+    <div class="phone">
+      <div class="above">↑ page content</div>
+      <div class="ft" data-ft>
+        <div style="padding:20px 14px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="heading">NIPC</div>
+            <div class="desc">FULL-SERVICE POST-PRODUCTION — EDITORIAL, MOTION GRAPHICS &amp; COLOR FOR BRANDS, AGENCIES &amp; STUDIOS.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="kv"><span class="label">[A] ADDRESS</span><span class="value">39 GREAT JONES ST #1, NY 10012</span></div>
+            <div class="kv"><span class="label">[C] CONTACT</span><span class="value">HI@NIPC.TV</span></div>
+            <div class="kv"><span class="label">[F] SOCIAL</span><span class="value"><a href="#">INSTAGRAM</a> / <a href="#">LINKEDIN</a></span></div>
+          </div>
+          <div>
+            <div class="nl-label">[N] NEWSLETTER</div>
+            <div class="nl-form"><input class="nl-input" placeholder="EMAIL"><button class="nl-submit">→</button></div>
+          </div>
+        </div>
+        <div class="bar legalrow">
+          <div class="legal">© 2026 NIPC — ALL RIGHTS RESERVED · OPERATIONAL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 4 — NEWSLETTER-LED ============ -->
+  <div class="col">
+    <div class="col-title"><b>Option 4</b> · Newsletter-led</div>
+    <div class="col-note">Leads with the sign-up CTA right under the logo, then a single condensed meta line. Re-prioritizes for conversion.</div>
+    <span class="badge" data-badge>—</span>
+    <div class="phone">
+      <div class="above">↑ page content</div>
+      <div class="ft" data-ft>
+        <div style="padding:20px 14px;display:flex;flex-direction:column;gap:14px;">
+          <div class="heading">NIPC</div>
+          <div>
+            <div class="nl-label">[N] STAY IN THE LOOP</div>
+            <div class="nl-form" style="max-width:none;"><input class="nl-input" placeholder="YOUR EMAIL"><button class="nl-submit">SUBSCRIBE</button></div>
+          </div>
+          <div class="desc">FULL-SERVICE POST-PRODUCTION — EDITORIAL, MOTION GRAPHICS &amp; COLOR FOR BRANDS, AGENCIES &amp; STUDIOS.</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="value">39 GREAT JONES ST #1, NY 10012 · UK &amp; LA SOON</div>
+            <div class="value"><a href="#">HI@NIPC.TV</a> · <a href="#">INSTAGRAM</a> · <a href="#">LINKEDIN</a></div>
+          </div>
+        </div>
+        <div class="bar legalrow">
+          <div class="legal">© 2026 NIPC. ALL RIGHTS RESERVED.</div>
+          <div class="legal">OPERATIONAL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 5 — ESSENTIALS ============ -->
+  <div class="col">
+    <div class="col-title"><b>Option 5</b> · Essentials only</div>
+    <div class="col-note">Most aggressive: logo + one-line tagline, email bar, one inline contact/social line, single legal line. Smallest footprint.</div>
+    <span class="badge" data-badge>—</span>
+    <div class="phone">
+      <div class="above">↑ page content</div>
+      <div class="ft" data-ft>
+        <div style="padding:18px 14px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+            <div class="heading">NIPC</div>
+            <div class="label" style="width:auto;text-align:right;">NEW YORK · UK · LA</div>
+          </div>
+          <div class="desc">FULL-SERVICE POST-PRODUCTION — EDITORIAL, MOTION &amp; COLOR.</div>
+          <div class="nl-form" style="max-width:none;"><input class="nl-input" placeholder="EMAIL — JOIN THE LIST"><button class="nl-submit">→</button></div>
+          <div class="value" style="line-height:16px;"><a href="#">HI@NIPC.TV</a> · <a href="#">INSTAGRAM</a> · <a href="#">LINKEDIN</a> · 39 GREAT JONES ST #1</div>
+        </div>
+        <div class="bar legalrow">
+          <div class="legal">© 2026 NIPC. ALL RIGHTS RESERVED.</div>
+          <div class="legal">OPERATIONAL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Measure each footer's rendered height and write it into its badge.
+  function stamp(){
+    document.querySelectorAll('.col').forEach(function(col){
+      var ft = col.querySelector('[data-ft]');
+      var badge = col.querySelector('[data-badge]');
+      if(ft && badge){ badge.textContent = Math.round(ft.getBoundingClientRect().height) + ' px tall'; }
+    });
+  }
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(stamp); }
+  window.addEventListener('load', stamp);
+  window.addEventListener('resize', stamp);
+</script>
+</body>
+</html>
